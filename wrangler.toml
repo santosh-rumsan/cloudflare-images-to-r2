@@ -1,0 +1,28 @@
+name = "cf-images-r2"
+main = "src/index.ts"
+compatibility_date = "2024-09-23"
+
+# ─── Image size variants ─────────────────────────────────────────────────────
+# Format: "<width>x<height>"  (pixels)
+# Variants are auto-generated (as WebP, fit=cover, gravity=center) for every
+# image uploaded via POST /transform or POST /upload.
+#
+#   UUID_original        → original
+#   UUID_thb    → thumbnail
+#   UUID  → defaull also for cover
+#   UUID_meta   → JSON metadata
+[vars]
+THUMBNAIL     = "1280x720"
+DEFAULT       = "1920x1080"
+R2_PUBLIC_URL = "https://blog-assets.patiyala.com"
+
+# ─── R2 bucket ───────────────────────────────────────────────────────────────
+[[r2_buckets]]
+binding     = "R2_BUCKET"
+bucket_name = "santosh-blog"
+
+# Uncomment for a separate preview bucket used by `wrangler dev`
+# [[r2_buckets]]
+# binding     = "R2_BUCKET"
+# bucket_name = "images-dev"
+# preview_bucket_name = "images-dev"
